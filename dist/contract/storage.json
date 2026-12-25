@@ -1,0 +1,4 @@
+{
+  "prim": "Pair",
+  "args": [ { "int": "1" }, { "prim": "Pair", "args": [ [], { "prim": "Pair", "args": [ [], { "prim": "Pair", "args": [ [], { "prim": "Pair", "args": [ [], [] ] } ] } ] } ] } ]
+}

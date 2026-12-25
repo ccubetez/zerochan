@@ -1,0 +1,9 @@
+{
+  "name": "zerochan-temple",
+  "private": true,
+  "dependencies": {
+    "@taquito/taquito": "17.5.2",
+    "@temple-wallet/dapp": "12.0.0",
+    "esbuild": "0.27.3"
+  }
+}

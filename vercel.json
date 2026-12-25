@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/b", "destination": "/index.html" },
+    { "source": "/art", "destination": "/index.html" },
+    { "source": "/photo", "destination": "/index.html" },
+    { "source": "/code", "destination": "/index.html" },
+    { "source": "/Tezos", "destination": "/index.html" },
+    { "source": "/tezos", "destination": "/index.html" }
+  ]
+}

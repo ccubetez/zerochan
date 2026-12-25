@@ -1,0 +1,407 @@
+parameter (or (pair %create_thread (string %board) (pair (bytes %title) (pair (bytes %body) (bytes %image)))) (pair %reply (nat %thread_id) (pair (nat %quote) (pair (bytes %body) (pair (bytes %image) (bool %sage))))));
+storage   (pair (nat %next_id) (pair (map %counts string nat) (pair (big_map %roots (pair string nat) nat) (pair (big_map %threads nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply))))) (pair (big_map %replies (pair nat nat) nat) (big_map %posts nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage))))))))))))));
+code
+  {
+    # Private variable: validate # pair @parameter @storage
+    LAMBDA
+      (pair bytes bytes)
+      unit
+      {
+        # assert sp.amount == sp.mutez(0), "NONZERO_AMOUNT" # pair bytes bytes
+        PUSH mutez 0; # mutez : pair bytes bytes
+        AMOUNT;     # @amount : mutez : pair bytes bytes
+        COMPARE;    # int : pair bytes bytes
+        EQ;         # bool : pair bytes bytes
+        IF
+          {}
+          {
+            PUSH string "NONZERO_AMOUNT"; # string : pair bytes bytes
+            FAILWITH;   # FAILED
+          }; # pair bytes bytes
+        # assert sp.len(p.body) <= 2048, "BODY_TOO_LONG" # pair bytes bytes
+        PUSH nat 2048; # nat : pair bytes bytes
+        DUP 2;      # pair bytes bytes : nat : pair bytes bytes
+        CAR;        # bytes : nat : pair bytes bytes
+        SIZE;       # nat : nat : pair bytes bytes
+        COMPARE;    # int : pair bytes bytes
+        LE;         # bool : pair bytes bytes
+        IF
+          {}
+          {
+            PUSH string "BODY_TOO_LONG"; # string : pair bytes bytes
+            FAILWITH;   # FAILED
+          }; # pair bytes bytes
+        # assert sp.len(p.image) <= 20000, "IMAGE_TOO_LARGE" # pair bytes bytes
+        PUSH nat 20000; # nat : pair bytes bytes
+        DUP 2;      # pair bytes bytes : nat : pair bytes bytes
+        CDR;        # bytes : nat : pair bytes bytes
+        SIZE;       # nat : nat : pair bytes bytes
+        COMPARE;    # int : pair bytes bytes
+        LE;         # bool : pair bytes bytes
+        IF
+          {}
+          {
+            PUSH string "IMAGE_TOO_LARGE"; # string : pair bytes bytes
+            FAILWITH;   # FAILED
+          }; # pair bytes bytes
+        # assert sp.len(p.body) > 0 or sp.len(p.image) > 0, "EMPTY_POST" # pair bytes bytes
+        PUSH nat 0; # nat : pair bytes bytes
+        DUP 2;      # pair bytes bytes : nat : pair bytes bytes
+        CAR;        # bytes : nat : pair bytes bytes
+        SIZE;       # nat : nat : pair bytes bytes
+        COMPARE;    # int : pair bytes bytes
+        GT;         # bool : pair bytes bytes
+        IF
+          {
+            PUSH bool True; # bool : pair bytes bytes
+          }
+          {
+            PUSH nat 0; # nat : pair bytes bytes
+            DUP 2;      # pair bytes bytes : nat : pair bytes bytes
+            CDR;        # bytes : nat : pair bytes bytes
+            SIZE;       # nat : nat : pair bytes bytes
+            COMPARE;    # int : pair bytes bytes
+            GT;         # bool : pair bytes bytes
+          }; # bool : pair bytes bytes
+        IF
+          {}
+          {
+            PUSH string "EMPTY_POST"; # string : pair bytes bytes
+            FAILWITH;   # FAILED
+          }; # pair bytes bytes
+        # if sp.len(p.image) > 0: # pair bytes bytes
+        PUSH nat 0; # nat : pair bytes bytes
+        DUP 2;      # pair bytes bytes : nat : pair bytes bytes
+        CDR;        # bytes : nat : pair bytes bytes
+        SIZE;       # nat : nat : pair bytes bytes
+        COMPARE;    # int : pair bytes bytes
+        GT;         # bool : pair bytes bytes
+        IF
+          {
+            # assert sp.len(p.image) >= 20, "INVALID_WEBP" # pair bytes bytes
+            PUSH nat 20; # nat : pair bytes bytes
+            DUP 2;      # pair bytes bytes : nat : pair bytes bytes
+            CDR;        # bytes : nat : pair bytes bytes
+            SIZE;       # nat : nat : pair bytes bytes
+            COMPARE;    # int : pair bytes bytes
+            GE;         # bool : pair bytes bytes
+            IF
+              {}
+              {
+                PUSH string "INVALID_WEBP"; # string : pair bytes bytes
+                FAILWITH;   # FAILED
+              }; # pair bytes bytes
+            # assert sp.slice(0, 4, p.image) == sp.Some(sp.bytes("0x52494646")), "INVALID_WEBP" # pair bytes bytes
+            PUSH (option bytes) (Some 0x52494646); # option bytes : pair bytes bytes
+            DUP 2;      # pair bytes bytes : option bytes : pair bytes bytes
+            CDR;        # bytes : option bytes : pair bytes bytes
+            PUSH nat 4; # nat : bytes : option bytes : pair bytes bytes
+            PUSH nat 0; # nat : nat : bytes : option bytes : pair bytes bytes
+            SLICE;      # option bytes : option bytes : pair bytes bytes
+            COMPARE;    # int : pair bytes bytes
+            EQ;         # bool : pair bytes bytes
+            IF
+              {}
+              {
+                PUSH string "INVALID_WEBP"; # string : pair bytes bytes
+                FAILWITH;   # FAILED
+              }; # pair bytes bytes
+            # assert sp.slice(8, 4, p.image) == sp.Some(sp.bytes("0x57454250")), "INVALID_WEBP" # pair bytes bytes
+            CDR;        # bytes
+            PUSH (option bytes) (Some 0x57454250); # option bytes : bytes
+            SWAP;       # bytes : option bytes
+            PUSH nat 4; # nat : bytes : option bytes
+            PUSH nat 8; # nat : nat : bytes : option bytes
+            SLICE;      # option bytes : option bytes
+            COMPARE;    # int
+            EQ;         # bool
+            IF
+              {}
+              {
+                PUSH string "INVALID_WEBP"; # string
+                FAILWITH;   # FAILED
+              }; # 
+          }
+          {
+            DROP;       # 
+          }; # 
+        UNIT;       # unit
+      }; # lambda (pair bytes bytes) unit : pair @parameter @storage
+    SWAP;       # pair @parameter @storage : lambda (pair bytes bytes) unit
+    UNPAIR;     # @parameter : @storage : lambda (pair bytes bytes) unit
+    IF_LEFT
+      {
+        # == create_thread ==
+        # self.validate(sp.record(body=p.body, image=p.image)) # @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        DUP 3;      # lambda (pair bytes bytes) unit : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        DUP 2;      # @parameter%create_thread : lambda (pair bytes bytes) unit : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        GET 6;      # bytes : lambda (pair bytes bytes) unit : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        DUP 3;      # @parameter%create_thread : bytes : lambda (pair bytes bytes) unit : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        GET 5;      # bytes : bytes : lambda (pair bytes bytes) unit : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        PAIR;       # pair bytes bytes : lambda (pair bytes bytes) unit : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        EXEC;       # unit : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        DROP;       # @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        # assert p.board in {"a", "art", "pixel", "gen", "photo", "tez", "dev", "b"}, "INVALID_BOARD" # @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        PUSH (set string) {"a"; "art"; "b"; "dev"; "gen"; "photo"; "pixel"; "tez"}; # set string : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        DUP 2;      # @parameter%create_thread : set string : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        CAR;        # string : set string : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        MEM;        # bool : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        IF
+          {}
+          {
+            PUSH string "INVALID_BOARD"; # string : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            FAILWITH;   # FAILED
+          }; # @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        # assert 0 < sp.len(p.title) and sp.len(p.title) <= 180, "INVALID_TITLE" # @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        DUP;        # @parameter%create_thread : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        GET 3;      # bytes : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        SIZE;       # nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        PUSH nat 0; # nat : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        COMPARE;    # int : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        LT;         # bool : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        IF
+          {
+            PUSH nat 180; # nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            DUP 2;      # @parameter%create_thread : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            GET 3;      # bytes : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            SIZE;       # nat : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            COMPARE;    # int : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            LE;         # bool : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+          }
+          {
+            PUSH bool False; # bool : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+          }; # bool : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        IF
+          {}
+          {
+            PUSH string "INVALID_TITLE"; # string : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            FAILWITH;   # FAILED
+          }; # @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        # pid = self.data.next_id # @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        DUP 2;      # @storage : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        CAR;        # nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        # self.data.next_id += 1 # nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        DIG 2;      # @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP;        # @storage : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        CAR;        # nat : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        PUSH nat 1; # nat : nat : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        ADD;        # nat : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        UPDATE 1;   # @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        # self.data.posts[pid] = sp.record( # @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP;        # @storage : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        GET 10;     # big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        PUSH bool False; # bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP 5;      # @parameter%create_thread : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        GET 6;      # bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP 6;      # @parameter%create_thread : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        GET 5;      # bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP 7;      # @parameter%create_thread : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        GET 3;      # bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        NOW;        # @now : bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        SENDER;     # @sender : @now : bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        PUSH nat 0; # nat : @sender : @now : bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP 10;     # nat : nat : @sender : @now : bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        PAIR 8;     # pair nat (pair nat (pair @sender (pair @now (pair bytes (pair bytes (pair bytes bool)))))) : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        SOME;       # option (pair nat (pair nat (pair @sender (pair @now (pair bytes (pair bytes (pair bytes bool))))))) : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP 4;      # nat : option (pair nat (pair nat (pair @sender (pair @now (pair bytes (pair bytes (pair bytes bool))))))) : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        UPDATE;     # big_map nat (pair nat (pair nat (pair address (pair timestamp (pair bytes (pair bytes (pair bytes bool))))))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        UPDATE 10;  # @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        # self.data.threads[pid] = sp.record( # @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP;        # @storage : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        GET 7;      # big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        PUSH nat 0; # nat : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP;        # nat : nat : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        NOW;        # @now : nat : nat : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP 7;      # @parameter%create_thread : @now : nat : nat : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        CAR;        # string : @now : nat : nat : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        PAIR 4;     # pair string (pair @now (pair nat nat)) : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        SOME;       # option (pair string (pair @now (pair nat nat))) : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUP 4;      # nat : option (pair string (pair @now (pair nat nat))) : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        UPDATE;     # big_map nat (pair string (pair timestamp (pair nat nat))) : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        UPDATE 7;   # @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+        DUG 2;      # nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        # for key in [p.board, "all"]: # nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        PUSH (list string) {"all"}; # list string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        DUP 3;      # @parameter%create_thread : list string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        CAR;        # string : list string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        CONS;       # list string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        ITER
+          {
+            # index = self.data.counts.get(key, default=0) + 1 # string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            PUSH nat 1; # nat : string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            DUP 5;      # @storage : nat : string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            GET 3;      # map string nat : nat : string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            DUP 3;      # string : map string nat : nat : string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            GET;        # option nat : nat : string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            IF_NONE
+              {
+                PUSH nat 0; # nat : nat : string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+              }
+              {}; # nat : nat : string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            ADD;        # nat : string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            # self.data.counts[key] = index # nat : string : nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+            DIG 4;      # @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            DUP;        # @storage : @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            GET 3;      # map string nat : @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            DUP 3;      # nat : map string nat : @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            SOME;       # option nat : map string nat : @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            DUP 5;      # string : option nat : map string nat : @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            UPDATE;     # map string nat : @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            UPDATE 3;   # @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            # self.data.roots[(key, index)] = pid # @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            DUP;        # @storage : @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            GET 5;      # big_map (pair string nat) nat : @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            DUP 5;      # nat : big_map (pair string nat) nat : @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            SOME;       # option nat : big_map (pair string nat) nat : @storage : nat : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            DIG 3;      # nat : option nat : big_map (pair string nat) nat : @storage : string : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            DIG 4;      # string : nat : option nat : big_map (pair string nat) nat : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            PAIR;       # pair string nat : option nat : big_map (pair string nat) nat : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            UPDATE;     # big_map (pair string nat) nat : @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            UPDATE 5;   # @storage : nat : @parameter%create_thread : lambda (pair bytes bytes) unit
+            DUG 2;      # nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+          }; # nat : @parameter%create_thread : @storage : lambda (pair bytes bytes) unit
+        DROP 2;     # @storage : lambda (pair bytes bytes) unit
+        SWAP;       # lambda (pair bytes bytes) unit : @storage
+        DROP;       # @storage
+      }
+      {
+        # == reply ==
+        # self.validate(sp.record(body=p.body, image=p.image)) # @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        DUP 3;      # lambda (pair bytes bytes) unit : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        DUP 2;      # @parameter%reply : lambda (pair bytes bytes) unit : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        GET 7;      # bytes : lambda (pair bytes bytes) unit : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        DUP 3;      # @parameter%reply : bytes : lambda (pair bytes bytes) unit : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        GET 5;      # bytes : bytes : lambda (pair bytes bytes) unit : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        PAIR;       # pair bytes bytes : lambda (pair bytes bytes) unit : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        EXEC;       # unit : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        DROP;       # @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        # root = self.data.threads.get(p.thread_id, error="UNKNOWN_THREAD") # @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        DUP 2;      # @storage : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        GET 7;      # big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        DUP 2;      # @parameter%reply : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        CAR;        # nat : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        GET;        # option (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        IF_NONE
+          {
+            PUSH string "UNKNOWN_THREAD"; # string : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            FAILWITH;   # FAILED
+          }
+          {}; # @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        # if p.quote != 0: # @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        PUSH nat 0; # nat : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        DUP 3;      # @parameter%reply : nat : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        GET 3;      # nat : nat : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        COMPARE;    # int : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        NEQ;        # bool : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        IF
+          {
+            # quoted = self.data.posts.get(p.quote, error="UNKNOWN_QUOTE") # @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            DUP 3;      # @storage : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            GET 10;     # big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            DUP 3;      # @parameter%reply : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            GET 3;      # nat : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            GET;        # option (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            IF_NONE
+              {
+                PUSH string "UNKNOWN_QUOTE"; # string : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+                FAILWITH;   # FAILED
+              }
+              {}; # @some : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            # assert quoted.thread_id == p.thread_id, "WRONG_THREAD" # @some : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            DUP 3;      # @parameter%reply : @some : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            CAR;        # nat : @some : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            SWAP;       # @some : nat : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            CAR;        # nat : nat : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            COMPARE;    # int : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            EQ;         # bool : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+            IF
+              {}
+              {
+                PUSH string "WRONG_THREAD"; # string : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+                FAILWITH;   # FAILED
+              }; # @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+          }
+          {}; # @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        # pid = self.data.next_id # @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        DUP 3;      # @storage : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        CAR;        # nat : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        # self.data.next_id += 1 # nat : @some : @parameter%reply : @storage : lambda (pair bytes bytes) unit
+        DIG 3;      # @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        DUP;        # @storage : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        CAR;        # nat : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        PUSH nat 1; # nat : nat : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        ADD;        # nat : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        UPDATE 1;   # @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        # self.data.posts[pid] = sp.record( # @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        DUP;        # @storage : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        GET 10;     # big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        DUP 5;      # @parameter%reply : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        GET 8;      # bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        DUP 6;      # @parameter%reply : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        GET 7;      # bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        DUP 7;      # @parameter%reply : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        GET 5;      # bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        PUSH bytes 0x; # bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        NOW;        # @now : bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        SENDER;     # @sender : @now : bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        DUP 11;     # @parameter%reply : @sender : @now : bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        GET 3;      # nat : @sender : @now : bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        DUP 12;     # @parameter%reply : nat : @sender : @now : bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        CAR;        # nat : nat : @sender : @now : bytes : bytes : bytes : bool : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        PAIR 8;     # pair nat (pair nat (pair @sender (pair @now (pair bytes (pair bytes (pair bytes bool)))))) : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply : lambda (pair bytes bytes) unit
+        DIG 6;      # lambda (pair bytes bytes) unit : pair nat (pair nat (pair @sender (pair @now (pair bytes (pair bytes (pair bytes bool)))))) : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply
+        DROP;       # pair nat (pair nat (pair @sender (pair @now (pair bytes (pair bytes (pair bytes bool)))))) : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply
+        SOME;       # option (pair nat (pair nat (pair @sender (pair @now (pair bytes (pair bytes (pair bytes bool))))))) : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply
+        DUP 4;      # nat : option (pair nat (pair nat (pair @sender (pair @now (pair bytes (pair bytes (pair bytes bool))))))) : big_map nat (pair (nat %thread_id) (pair (nat %quote) (pair (address %author) (pair (timestamp %created) (pair (bytes %title) (pair (bytes %body) (pair (bytes %image) (bool %sage)))))))) : @storage : nat : @some : @parameter%reply
+        UPDATE;     # big_map nat (pair nat (pair nat (pair address (pair timestamp (pair bytes (pair bytes (pair bytes bool))))))) : @storage : nat : @some : @parameter%reply
+        UPDATE 10;  # @storage : nat : @some : @parameter%reply
+        DUG 3;      # nat : @some : @parameter%reply : @storage
+        SWAP;       # @some : nat : @parameter%reply : @storage
+        # root.reply_count += 1 # @some : nat : @parameter%reply : @storage
+        DUP;        # @some : @some : nat : @parameter%reply : @storage
+        GET 5;      # nat : @some : nat : @parameter%reply : @storage
+        PUSH nat 1; # nat : nat : @some : nat : @parameter%reply : @storage
+        ADD;        # nat : @some : nat : @parameter%reply : @storage
+        UPDATE 5;   # @some : nat : @parameter%reply : @storage
+        # root.last_reply = pid # @some : nat : @parameter%reply : @storage
+        DUP 2;      # nat : @some : nat : @parameter%reply : @storage
+        UPDATE 6;   # @some : nat : @parameter%reply : @storage
+        SWAP;       # nat : @some : @parameter%reply : @storage
+        # if not p.sage: # nat : @some : @parameter%reply : @storage
+        DUP 3;      # @parameter%reply : nat : @some : @parameter%reply : @storage
+        GET 8;      # bool : nat : @some : @parameter%reply : @storage
+        IF
+          {}
+          {
+            SWAP;       # @some : nat : @parameter%reply : @storage
+            # root.bump = sp.now # @some : nat : @parameter%reply : @storage
+            NOW;        # @now : @some : nat : @parameter%reply : @storage
+            UPDATE 3;   # @some : nat : @parameter%reply : @storage
+            SWAP;       # nat : @some : @parameter%reply : @storage
+          }; # nat : @some : @parameter%reply : @storage
+        # self.data.threads[p.thread_id] = root # nat : @some : @parameter%reply : @storage
+        DIG 3;      # @storage : nat : @some : @parameter%reply
+        DUP;        # @storage : @storage : nat : @some : @parameter%reply
+        GET 7;      # big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @some : @parameter%reply
+        DUP 4;      # @some : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @some : @parameter%reply
+        SOME;       # option (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @some : @parameter%reply
+        DUP 6;      # @parameter%reply : option (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @some : @parameter%reply
+        CAR;        # nat : option (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @some : @parameter%reply
+        UPDATE;     # big_map nat (pair (string %board) (pair (timestamp %bump) (pair (nat %reply_count) (nat %last_reply)))) : @storage : nat : @some : @parameter%reply
+        UPDATE 7;   # @storage : nat : @some : @parameter%reply
+        # self.data.replies[(p.thread_id, root.reply_count)] = pid # @storage : nat : @some : @parameter%reply
+        DUP;        # @storage : @storage : nat : @some : @parameter%reply
+        GET 9;      # big_map (pair nat nat) nat : @storage : nat : @some : @parameter%reply
+        DIG 2;      # nat : big_map (pair nat nat) nat : @storage : @some : @parameter%reply
+        SOME;       # option nat : big_map (pair nat nat) nat : @storage : @some : @parameter%reply
+        DIG 3;      # @some : option nat : big_map (pair nat nat) nat : @storage : @parameter%reply
+        GET 5;      # nat : option nat : big_map (pair nat nat) nat : @storage : @parameter%reply
+        DIG 4;      # @parameter%reply : nat : option nat : big_map (pair nat nat) nat : @storage
+        CAR;        # nat : nat : option nat : big_map (pair nat nat) nat : @storage
+        PAIR;       # pair nat nat : option nat : big_map (pair nat nat) nat : @storage
+        UPDATE;     # big_map (pair nat nat) nat : @storage
+        UPDATE 9;   # @storage
+      }; # @storage
+    NIL operation; # list operation : @storage
+    PAIR;       # pair (list operation) @storage
+  };

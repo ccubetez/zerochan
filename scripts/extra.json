@@ -1,0 +1,903 @@
+[
+  [
+    17,
+    "a",
+    "bike",
+    [
+      "Последняя доставка",
+      "Last run of the night"
+    ],
+    [
+      "Раскадровываю коротыш про ночного курьера. Как показать на одном плане, что он уже третий раз заблудился?",
+      "Boarding a short about a night courier. How would you show he’s been going in circles in a single shot?"
+    ],
+    [
+      [
+        "Оставь камеру у одного ларька. Пусть проезжает мимо с разных сторон.",
+        "Lock the camera off at a kiosk. Have him pass it from different directions."
+      ],
+      [
+        "И продавец к третьему кругу уже стоит с картой.",
+        "By lap three the guy at the counter has a map ready.",
+        1
+      ],
+      [
+        "Я бы дал ему в руки холодную пиццу и отправил домой.",
+        "I’d let him keep the cold pizza and go home."
+      ]
+    ]
+  ],
+  [
+    18,
+    "pixel",
+    "fields",
+    [
+      "По полям домой",
+      "Cycling home"
+    ],
+    [
+      "Залил поля водой и потерял дорогу на закате. Нормально читается, что велосипед едет между двумя полями?",
+      "Flooded the rice fields and lost the path in the sunset. Can you tell the bike is riding between two paddies?"
+    ],
+    [
+      [
+        "Да, но у переднего колеса вода как будто до спиц доходит.",
+        "Yep, though the front wheel looks a few inches deep in water."
+      ],
+      [
+        "Я бы пустила вдоль дороги тёмную полоску в один пиксель.",
+        "I’d run a one-pixel dark strip down the edge of the road.",
+        1
+      ],
+      [
+        "И камушек на повороте. На этом месте я бы в детстве обязательно упал.",
+        "And a rock at the bend. As a kid I’d have wiped out right there."
+      ]
+    ]
+  ],
+  [
+    19,
+    "gen",
+    "yarn",
+    [
+      "Две ручки, один лист",
+      "Two pens, one sheet"
+    ],
+    [
+      "Гоняю плоттер в два прохода. Пока меняю ручку, лист сдвигается на миллиметр. Оставить этот сдвиг?",
+      "Running two passes on my plotter. The paper shifts a millimeter when I swap pens. Keep the offset?"
+    ],
+    [
+      [
+        "На стыке красного и чёрного получается ткань. Мне нравится.",
+        "Looks woven where the red meets the black. I like it."
+      ],
+      [
+        "Сделай три отпечатка подряд и повесь рядом. Интересно, насколько они разойдутся.",
+        "Run three prints back to back and hang them side by side. I’d love to see how far apart they drift."
+      ],
+      [
+        "Я так целую серию напечатал. Ручка кончалась, и море постепенно высыхало.",
+        "I did a whole series like that. As the pen ran out, the sea gradually dried up.",
+        2
+      ]
+    ]
+  ],
+  [
+    20,
+    "b",
+    "eyes",
+    [
+      "Отдел редких изданий",
+      "Rare books department"
+    ],
+    [
+      "Собирался отдать старые журналы. У кого есть опыт переговоров с сотрудниками местного архива?",
+      "Was about to give these magazines away. Anyone here have experience negotiating with the archive staff?"
+    ],
+    [
+      [
+        "Возврат только в обмен на пустую коробку.",
+        "Returns accepted in exchange for an empty box."
+      ],
+      [
+        "Пробовал. Теперь у меня два охраняемых объекта.",
+        "Tried that. Now I have two locations under surveillance.",
+        1
+      ],
+      [
+        "Сколько за читательский билет?",
+        "How much for a library card?"
+      ],
+      [
+        "Один пакетик влажного в месяц.",
+        "One pouch of wet food a month.",
+        3
+      ]
+    ]
+  ],
+  [
+    21,
+    "photo",
+    "rail",
+    [
+      "После полуночи",
+      "After midnight"
+    ],
+    [
+      "Собираю фотосерию про последние поезда. Ждал на платформе одного пассажира, но пустой кадр мне нравится больше.",
+      "I’m shooting a series on last trains. Waited for a lone passenger, but I think I prefer the empty frame."
+    ],
+    [
+      [
+        "Так зритель сам и есть этот пассажир.",
+        "This way the viewer gets to be that passenger."
+      ],
+      [
+        "А серию в каком порядке покажешь?",
+        "How are you sequencing the shots?"
+      ],
+      [
+        "По времени на табло. Последний кадр будет уже на улице, когда закроют вход.",
+        "By the times on the departure boards. The last shot will be outside as they lock up.",
+        2
+      ]
+    ]
+  ],
+  [
+    22,
+    "art",
+    "stone",
+    [
+      "Камень и ножницы",
+      "Stone and scissors"
+    ],
+    [
+      "Распечатала слепок на офисном принтере, порезала, снова отсканировала. Куда теперь девать гору бумажных ушей?",
+      "Printed a plaster cast at work, chopped it up and scanned it back in. What do I do with all the paper ears?"
+    ],
+    [
+      [
+        "Приклей по одному на каждую дверь в офисе.",
+        "Stick one on every office door."
+      ],
+      [
+        "У нас и так все всё слышат.",
+        "Everyone hears everything as it is.",
+        1
+      ],
+      [
+        "Сделай оборот коллажа из обрезков. Пусть сзади он слушает.",
+        "Use the offcuts on the back of the collage. Let it listen from behind."
+      ]
+    ]
+  ],
+  [
+    23,
+    "dev",
+    "kit",
+    [
+      "Карманная консоль",
+      "Pocket console"
+    ],
+    [
+      "Паял консоль для поездок в метро. Игра уже запускается, но крестовина иногда ловит диагональ, когда жму вниз.",
+      "Built a handheld for my commute. The game runs, but the D-pad sometimes gives me a diagonal when I press down."
+    ],
+    [
+      [
+        "Проверял кнопки отдельно, пока корпус снят?",
+        "Did you test the buttons individually with the shell off?"
+      ],
+      [
+        "Ага, без корпуса всё чисто. Похоже, слишком низко сделал опору в центре.",
+        "Yep, all good with the shell off. I think the pivot in the middle sits too low.",
+        1
+      ],
+      [
+        "Выведи на экран четыре точки по одной на кнопку. Удобно ловить, где перекос.",
+        "Draw four dots on screen, one for each switch. Makes it easy to spot which side is catching.",
+        2
+      ]
+    ]
+  ],
+  [
+    24,
+    "tez",
+    "mint",
+    [
+      "Остров из вокселей",
+      "Voxel island"
+    ],
+    [
+      "Планирую выпуск островков на Tezos. Думаю, стоит ли дать зрителю крутить остров, если у дома пока нет задней стены.",
+      "Planning a series of little islands on Tezos. Should I let people rotate this one? The house has no back wall yet."
+    ],
+    [
+      [
+        "Так это же идеальный кукольный домик.",
+        "That’s a perfect dollhouse."
+      ],
+      [
+        "Точно. Поставлю туда крошечный стол с макетом острова.",
+        "Of course. I’ll put a tiny table in there with a model of the island.",
+        1
+      ],
+      [
+        "Сохрани ещё вид с фасада для превью. У меня галерея часто показывает только обложку.",
+        "Save a front view for the thumbnail too. My gallery often only shows the cover."
+      ]
+    ]
+  ],
+  [
+    25,
+    "a",
+    "pilot",
+    [
+      "Небо в шлеме",
+      "Sky in a helmet"
+    ],
+    [
+      "Рисую пилота перед стартом. Что бы вы отразили в стекле, чтобы было понятно, с какой планеты она улетает?",
+      "Drawing a pilot just before launch. What would you put in the visor reflection to hint at the planet she’s leaving?"
+    ],
+    [
+      [
+        "Две луны. Одна еле видна за облаками.",
+        "Two moons. One barely visible through the clouds."
+      ],
+      [
+        "А мне хочется увидеть внизу чью-то поднятую руку.",
+        "I’d love to see someone waving at the bottom of the visor."
+      ],
+      [
+        "Это больнее двух лун. Беру.",
+        "That hurts more than two moons. Sold.",
+        2
+      ]
+    ]
+  ],
+  [
+    26,
+    "pixel",
+    "tower",
+    [
+      "Кто зажигает окна?",
+      "Who lights the windows?"
+    ],
+    [
+      "У башни пока нет интерьера. Хочу, чтобы по ночам можно было следить за одним персонажем по свету в окнах.",
+      "The tower has no interior yet. I want you to be able to follow a character at night just by watching the lights."
+    ],
+    [
+      [
+        "Пусть на одном этаже он вечно забывает выключить свет и возвращается.",
+        "Have him forget to turn off a light on the same floor every night and double back."
+      ],
+      [
+        "А однажды там уже будет темно.",
+        "And one night it’ll already be dark.",
+        1
+      ],
+      [
+        "Заходил в тред за палитрой, выхожу с сюжетом для хоррора.",
+        "Came for the palette and left with a horror plot.",
+        2
+      ]
+    ]
+  ],
+  [
+    27,
+    "gen",
+    "orbits",
+    [
+      "Орбиты на чёрном",
+      "Orbits on black"
+    ],
+    [
+      "Оставил длинные следы у трёх точек на разных орбитах. У кого тоже самый красивый кадр за секунду до конца цикла?",
+      "Left long trails on three points in orbit. Anyone else always get the best frame a second before the loop ends?"
+    ],
+    [
+      [
+        "У меня в первые полсекунды, потом всё превращается в клубок.",
+        "Mine happens in the first half second. Then it’s a ball of string."
+      ],
+      [
+        "Пишу каждый десятый кадр в маленькую сетку. Сразу вижу, куда вернуться за большим.",
+        "I save every tenth frame to a contact sheet. Then I know which one to render full size."
+      ],
+      [
+        "Давно пора так сделать. Сейчас у меня папка с именами вроде «вот этот 27».",
+        "I really should do that. Right now I have a folder full of files called “this one 27”.",
+        2
+      ]
+    ]
+  ],
+  [
+    28,
+    "b",
+    "noodles",
+    [
+      "Рамен в два ночи",
+      "2 AM ramen"
+    ],
+    [
+      "Магазин закрыт. Дома лапша, полбанки кукурузы и одно яйцо. Показывайте свои лучшие ночные изобретения.",
+      "The shop’s closed. I have noodles, half a can of corn and one egg. What’s your greatest late-night invention?"
+    ],
+    [
+      [
+        "Сливочное масло к кукурузе. Всё, ты в отпуске.",
+        "Butter on that corn. Instant vacation."
+      ],
+      [
+        "У меня был горячий бутерброд с начинкой из другого бутерброда.",
+        "I once made a grilled sandwich stuffed with another sandwich."
+      ],
+      [
+        "Прошу схему в разрезе.",
+        "Gonna need a cross section of that.",
+        2
+      ]
+    ]
+  ],
+  [
+    29,
+    "photo",
+    "snow",
+    [
+      "Белое на белом",
+      "White on white"
+    ],
+    [
+      "Первая зимняя плёнка из гор. На скане снег слегка голубой. Печатать так или вернуть ему белый цвет?",
+      "First winter roll back from the mountains. Snow came out a little blue in the scan. Print it like this or go white?"
+    ],
+    [
+      [
+        "Оставь синеву в тенях. Сразу понятно, как там было холодно.",
+        "Keep the blue in the shadows. I can feel how cold it was."
+      ],
+      [
+        "Сделай две маленькие пробы на одной бумаге и посмотри при дневном свете.",
+        "Try two small proofs on the same paper and look at them in daylight."
+      ],
+      [
+        "На матовой бумаге голубой оказался почти незаметным. Хорошо, что проверил.",
+        "The blue barely showed up on matte paper. Glad I checked.",
+        2
+      ]
+    ]
+  ],
+  [
+    30,
+    "art",
+    "diver",
+    [
+      "Тяжёлый воздух",
+      "Heavy air"
+    ],
+    [
+      "Рисую водолаза для обложки зина. Не могу решить, стоит ли показывать хоть что-нибудь в темноте за его спиной.",
+      "Drawing a diver for a zine cover. Can’t decide if there should be anything visible in the dark behind him."
+    ],
+    [
+      [
+        "Пусть оттуда идёт вторая цепочка пузырей.",
+        "A second trail of bubbles coming up out of the dark."
+      ],
+      [
+        "О, как раз место для неё на корешке.",
+        "Oh, there’s just enough room on the spine.",
+        1
+      ],
+      [
+        "Ещё можно дать фонарю зацепить угол лестницы, уходящей вниз.",
+        "Or let the beam catch the edge of a ladder going down."
+      ]
+    ]
+  ],
+  [
+    31,
+    "dev",
+    "build",
+    [
+      "Зелёная плата № 3",
+      "Green board, take three"
+    ],
+    [
+      "Третья ревизия моего мини-компьютера. Наконец поместил всё на одну плату и только сейчас вспомнил про крепёж.",
+      "Third revision of my tiny computer. Finally got everything onto a single board. Just remembered the mounting holes."
+    ],
+    [
+      [
+        "Покажи корпус. Может, сделать пазы по краям?",
+        "What’s the case like? Could it slide into rails along the edges?"
+      ],
+      [
+        "Печатаю сам, так что да. С одного края разъём, придётся разбить паз пополам.",
+        "I print it myself, so yeah. There’s a connector on one edge where I’d need to split the rail.",
+        1
+      ],
+      [
+        "У меня в первой ревизии гордо написано REV B. Никто не знает, куда делась A.",
+        "My first revision proudly says REV B. No one knows what happened to A."
+      ]
+    ]
+  ],
+  [
+    32,
+    "tez",
+    "badges",
+    [
+      "Лица в 12 пикселей",
+      "12-pixel faces"
+    ],
+    [
+      "Собираю набор значков для профилей Tezos. В 12 × 12 помещается даже характер, если правильно сдвинуть бровь.",
+      "Making a set of badges for Tezos profiles. Turns out a 12 × 12 face can have a whole personality if you move one brow."
+    ],
+    [
+      [
+        "А можно выбрать себе пару и переключать их по настроению?",
+        "Could I pick two and switch depending on my mood?"
+      ],
+      [
+        "Мне хватит одного с недосыпом.",
+        "I’ll just take the sleep-deprived one.",
+        1
+      ],
+      [
+        "Попробуй ещё показать их в круглом кропе. У меня так усы уехали за край.",
+        "Try a round crop too. That’s how I lost the ends of my moustache."
+      ]
+    ]
+  ],
+  [
+    33,
+    "a",
+    "mech",
+    [
+      "В ангаре интереснее",
+      "Back in the hangar"
+    ],
+    [
+      "Мне в меха-сериалах больше всего нравятся сцены ремонта. Где ещё показывают, как эту махину собирают по частям?",
+      "My favorite part of any mecha series is the repairs. Where else can I watch them put a giant robot together piece by piece?"
+    ],
+    [
+      [
+        "Попробуй Patlabor. Я там за механиков переживал больше, чем за пилотов.",
+        "Try Patlabor. I cared more about the mechanics than the pilots."
+      ],
+      [
+        "Обожаю, когда у ноги робота стоит обычная стремянка. Сразу понятен масштаб.",
+        "I love seeing a regular stepladder next to a robot’s foot. Instant sense of scale."
+      ]
+    ]
+  ],
+  [
+    34,
+    "pixel",
+    "shop",
+    [
+      "Магазин у дома",
+      "Corner store"
+    ],
+    [
+      "Магазин готов, теперь заселяю ночную смену. Подкиньте пару идей для покупателей, которые заходят после трёх.",
+      "The shop’s done. Time to cast the night shift. Who comes in for groceries after three in the morning?"
+    ],
+    [
+      [
+        "Человек в костюме талисмана футбольной команды покупает ровно один лимон.",
+        "Someone in a football mascot suit buys exactly one lemon."
+      ],
+      [
+        "Дед с собакой. Дед берёт газету, собака ждёт кусок сыра.",
+        "Old man with a dog. He gets the paper, the dog waits for a bit of cheese."
+      ],
+      [
+        "Собака уже есть в игре. Значит, осталось нарисовать деда.",
+        "The dog’s already in the game. Guess I need to draw a grandpa.",
+        2
+      ]
+    ]
+  ],
+  [
+    35,
+    "gen",
+    "tree",
+    [
+      "Дерево тушью",
+      "Ink tree"
+    ],
+    [
+      "Каждая ветка делится надвое с небольшим разбросом угла. Чем добавить дереву возраста, кроме толщины ствола?",
+      "Each branch splits in two with a slight variation in angle. How do you make a tree look old besides thickening the trunk?"
+    ],
+    [
+      [
+        "Обломай пару толстых веток и дай молодым побегам вырасти прямо из старых.",
+        "Snap off a couple of big limbs and let new shoots sprout from the stumps."
+      ],
+      [
+        "И наклони крону в одну сторону. Как будто ветер дул от моря лет сто.",
+        "Lean the crown to one side. Like it’s had a hundred years of wind off the sea."
+      ],
+      [
+        "Вырубил одну ветку и поймал себя на том, что мне её жалко.",
+        "Just cut a branch and caught myself feeling sorry for it.",
+        1
+      ]
+    ]
+  ],
+  [
+    36,
+    "b",
+    "bird",
+    [
+      "Опять этот тип",
+      "This guy again"
+    ],
+    [
+      "Третий день этот голубь подходит к моему окну ровно в начале планёрки. Сегодня заметили коллеги. Как его представить?",
+      "Third day this pigeon’s shown up at my window right as stand-up starts. The team noticed today. How do I introduce him?"
+    ],
+    [
+      [
+        "Отдел доставки.",
+        "Head of delivery."
+      ],
+      [
+        "У него есть что сказать по срокам?",
+        "Has he said anything about the deadline?"
+      ],
+      [
+        "Пока только ходит вокруг да около.",
+        "He keeps circling back.",
+        2
+      ],
+      [
+        "У нас на проекте такой же, но без перьев.",
+        "We’ve got one of those on our team too. No feathers though.",
+        3
+      ]
+    ]
+  ],
+  [
+    37,
+    "photo",
+    "bridge",
+    [
+      "Мост в молоке",
+      "Bridge in the mist"
+    ],
+    [
+      "Два часа караулил просвет в тумане, а выбрал первый кадр. Как часто у вас так бывает с целой серией?",
+      "Spent two hours waiting for a break in the fog and picked the very first frame. How often does that happen to you?"
+    ],
+    [
+      [
+        "У меня обычно побеждает кадр, на котором я проверял экспозицию.",
+        "My winner is usually the shot I took to check exposure."
+      ],
+      [
+        "Красный очень хорош. Дальше мост уже сам дорисовываешь.",
+        "That red really works. You fill in the rest of the bridge yourself."
+      ]
+    ]
+  ],
+  [
+    38,
+    "art",
+    "mask",
+    [
+      "Лисья маска",
+      "Fox mask"
+    ],
+    [
+      "Размыла край маски мокрой кистью и теперь думаю так же пройтись по второму. Или пусть одна сторона останется чёткой?",
+      "Softened one edge of the mask with a wet brush. Tempted to do the other one too. Would you keep one side sharp?"
+    ],
+    [
+      [
+        "Оставь. Кажется, что лиса поворачивает голову.",
+        "Leave it. Feels like the fox is turning its head."
+      ],
+      [
+        "На обрезке бумаги попробуй пустить в мокрый край каплю рыжего.",
+        "On a scrap of paper, try dropping a little burnt orange into the wet edge."
+      ],
+      [
+        "Попробовала, получилось похоже на мех. Вот бы ещё повторить.",
+        "Tried it and it looks like fur. Now if only I could do it again.",
+        2
+      ]
+    ]
+  ],
+  [
+    39,
+    "dev",
+    "synth",
+    [
+      "Лапша из проводов",
+      "Cable spaghetti"
+    ],
+    [
+      "Хочу запоминать патчи на модульном синте. На фото под проводами ничего не видно. Кто как записывает соединения?",
+      "Trying to save patches on my modular. Can’t see a thing under the cables in photos. How do you keep track of connections?"
+    ],
+    [
+      [
+        "Делаю фото после каждого четвёртого кабеля. Потом листаю в обратном порядке.",
+        "I take a photo every four cables. Then I flip through them backwards."
+      ],
+      [
+        "У меня в блокноте сетка модулей. Провода одного цвета получают одинаковую букву.",
+        "I draw a grid of modules in a notebook. Cables of the same color get the same letter."
+      ],
+      [
+        "А я записываю короткий кусок звука и смиряюсь с тем, что больше его не услышу.",
+        "I record ten seconds of audio and accept that I’ll never hear that sound again."
+      ]
+    ]
+  ],
+  [
+    40,
+    "tez",
+    "blocks",
+    [
+      "Куб с подвохом",
+      "Impossible cube"
+    ],
+    [
+      "Для миниатюры на Tezos собираю куб из плоских фигур. Если долго смотреть, какая грань у вас вылезает вперёд?",
+      "Putting together a cube out of flat shapes for a Tezos thumbnail. Which face pops forward if you stare at it long enough?"
+    ],
+    [
+      [
+        "Пока читал вопрос, он дважды перевернулся.",
+        "It flipped twice while I was reading the question."
+      ],
+      [
+        "На светлом фоне вижу ступеньки, на тёмном дыру в стене.",
+        "On a light background I see steps. On a dark one it’s a hole in the wall."
+      ],
+      [
+        "Теперь хочу серию, где один и тот же куб переезжает из дня в ночь.",
+        "Now I want a series where the same cube goes from day to night.",
+        2
+      ]
+    ]
+  ],
+  [
+    41,
+    "a",
+    "",
+    [
+      "Серия без реплик",
+      "A wordless episode"
+    ],
+    [
+      "Вспоминаю серии, которые можно смотреть без субтитров, даже если язык не знаешь. Какая первой пришла в голову?",
+      "Thinking of episodes you could watch without subtitles even if you don’t speak the language. What comes to mind first?"
+    ],
+    [
+      [
+        "У меня почему-то первым всплыл «Пингвинёнок Пороро». Наверное, пора отдать пульт ребёнку.",
+        "Somehow my first thought was Pororo the Little Penguin. Might be time to give the kid the remote back."
+      ],
+      [
+        "Мне сразу вспомнилась короткометражка «Дом из маленьких кубиков».",
+        "La Maison en Petits Cubes came to mind straight away."
+      ],
+      [
+        "Я на ней в первый раз забыл проверить, включены ли вообще сабы.",
+        "I forgot to check if I even had subs on the first time I watched it.",
+        2
+      ]
+    ]
+  ],
+  [
+    42,
+    "pixel",
+    "",
+    [
+      "Палитра из кармана",
+      "Pocket palette"
+    ],
+    [
+      "Мини-челлендж на вечер. Вытряхните карманы, возьмите четыре цвета с того, что выпало, и нарисуйте ими комнату.",
+      "Quick evening challenge. Empty your pockets, pick four colors from whatever falls out, and draw a room with them."
+    ],
+    [
+      [
+        "Ключи, мелочь, скрепка. Сегодня рисую цех.",
+        "Keys, loose change, paper clip. Factory floor it is."
+      ],
+      [
+        "Можно считать цвет подкладки? Мне нужен хоть один тёплый.",
+        "Does the pocket lining count? I need at least one warm color."
+      ],
+      [
+        "Можно. А у меня после стирки нашёлся розовый билет. Будет кухня.",
+        "Sure. I found a pink ticket in the wash. I’m doing a kitchen.",
+        2
+      ]
+    ]
+  ],
+  [
+    43,
+    "gen",
+    "",
+    [
+      "Сид дня",
+      "Seed of the day"
+    ],
+    [
+      "Давайте сегодня все возьмём один сид, 2401, и каждый прогонит его через свой генератор. Что получилось?",
+      "Let’s all take the same seed today, 2401, and run it through our own generators. What did you get?"
+    ],
+    [
+      [
+        "Две с половиной медузы на жёлтом фоне.",
+        "Two and a half jellyfish on yellow."
+      ],
+      [
+        "Станция метро в разрезе. Я вообще-то писал генератор лабиринтов.",
+        "A cutaway view of a subway station. I was making a maze generator."
+      ],
+      [
+        "Одна линия. А ведь минуту назад здесь был целый лес.",
+        "One line. There was a whole forest here a minute ago."
+      ]
+    ]
+  ],
+  [
+    44,
+    "b",
+    "",
+    [
+      "Что у вас на паузе?",
+      "What’s on pause?"
+    ],
+    [
+      "Открыл старый ноутбук, а там фильм на паузе с прошлого лета. Какие дела у вас так и остались открытой вкладкой?",
+      "Opened an old laptop and found a movie paused since last summer. What unfinished business is still sitting in your tabs?"
+    ],
+    [
+      [
+        "Урок финского номер два. Приветствовать людей я уже умею.",
+        "Finnish lesson two. I already know how to say hello."
+      ],
+      [
+        "Рецепт хлеба, который надо оставить на ночь. Прошло 14 месяцев.",
+        "A bread recipe that says to leave it overnight. It’s been 14 months."
+      ],
+      [
+        "Уже можно пожелать ему доброго утра по-фински.",
+        "You can wish it good morning in Finnish now.",
+        2
+      ]
+    ]
+  ],
+  [
+    45,
+    "photo",
+    "",
+    [
+      "Один кадр до конца",
+      "One frame left"
+    ],
+    [
+      "Когда на плёнке остаётся ровно один кадр, вы бережёте его до следующей прогулки или снимаете что-то по пути домой?",
+      "When you have one frame left on a roll, do you save it for your next walk or shoot something on the way home?"
+    ],
+    [
+      [
+        "Всегда снимаю окно своей кухни со двора. Уже десять лет есть чем сравнивать занавески.",
+        "Always my kitchen window from the courtyard. I have ten years of curtains to compare."
+      ],
+      [
+        "Это готовая выставка.",
+        "That’s a whole exhibition right there.",
+        1
+      ],
+      [
+        "Последний кадр каждой плёнки отдаю тому, кто идёт со мной. Иногда это мой сын, ему четыре.",
+        "I hand the last shot to whoever’s walking with me. Sometimes it’s my four-year-old son."
+      ]
+    ]
+  ],
+  [
+    46,
+    "art",
+    "",
+    [
+      "Как назвать работу?",
+      "Naming a piece"
+    ],
+    [
+      "Название приходит до первого наброска или когда уже пора отправлять файл? У меня третий день открыт «финал_8».",
+      "Do you find a title before the first sketch or right when the file is due? I’ve had “final_8” open for three days."
+    ],
+    [
+      [
+        "Беру первую фразу, которую кто-нибудь говорит, когда видит работу.",
+        "I take the first thing someone says when they see the piece."
+      ],
+      [
+        "Так у меня вся серия будет называться «А это что?».",
+        "My whole series would be called “What’s that?”",
+        1
+      ],
+      [
+        "У меня названия приходят в автобусе. До дома доезжает примерно половина.",
+        "Mine come to me on the bus. About half make it home."
+      ]
+    ]
+  ],
+  [
+    47,
+    "dev",
+    "",
+    [
+      "Маленькие утилиты",
+      "Tiny tools"
+    ],
+    [
+      "Расскажите про скрипт, который написали на один вечер, а запускаете до сих пор. У меня такой режет листы спрайтов.",
+      "What’s a script you wrote for one evening and still run today? Mine cuts up sprite sheets."
+    ],
+    [
+      [
+        "Переименовывает сканы плёнки по номеру катушки. С 2017 года собираюсь добавить нормальное меню.",
+        "Renames film scans by roll number. Been meaning to add a proper menu since 2017."
+      ],
+      [
+        "Мой выбирает случайный недоделанный проект из папки и открывает его в редакторе.",
+        "Mine picks a random unfinished project from a folder and opens it in my editor."
+      ],
+      [
+        "А себя он когда-нибудь выбирал?",
+        "Has it ever picked itself?",
+        2
+      ],
+      [
+        "Да, в тот день я наконец дописал исключения.",
+        "Yep. That’s the day I finally added exclusions.",
+        3
+      ]
+    ]
+  ],
+  [
+    48,
+    "tez",
+    "",
+    [
+      "Где вы находите арт?",
+      "Finding Tezos art"
+    ],
+    [
+      "Раньше я находил художников на Tezos через подборки друзей. Теперь все разбрелись. По каким ссылкам вы ходите?",
+      "I used to find artists on Tezos through friends’ picks. Everyone’s scattered now. Where do you go looking?"
+    ],
+    [
+      [
+        "Открываю коллекцию любимого художника и смотрю, что он сам собирает.",
+        "I open a favorite artist’s collection and see what they collect themselves."
+      ],
+      [
+        "Так можно за вечер дойти от пиксельных уток до архитектурной фотографии.",
+        "That’s how you get from pixel ducks to architectural photography in an evening.",
+        1
+      ],
+      [
+        "Хочется здесь один тред в неделю, куда каждый приносит одну чужую работу с парой слов о ней.",
+        "I’d love a weekly thread here where everyone brings in one piece by someone else and says why they picked it."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,483 @@
+[
+  {
+    "prim": "storage",
+    "args": [
+      {
+        "prim": "pair",
+        "args": [
+          { "prim": "nat", "annots": [ "%next_id" ] },
+          {
+            "prim": "pair",
+            "args": [
+              { "prim": "map", "args": [ { "prim": "string" }, { "prim": "nat" } ], "annots": [ "%counts" ] },
+              {
+                "prim": "pair",
+                "args": [
+                  { "prim": "big_map", "args": [ { "prim": "pair", "args": [ { "prim": "string" }, { "prim": "nat" } ] }, { "prim": "nat" } ], "annots": [ "%roots" ] },
+                  {
+                    "prim": "pair",
+                    "args": [
+                      {
+                        "prim": "big_map",
+                        "args": [
+                          { "prim": "nat" },
+                          {
+                            "prim": "pair",
+                            "args": [
+                              { "prim": "string", "annots": [ "%board" ] },
+                              {
+                                "prim": "pair",
+                                "args": [
+                                  { "prim": "timestamp", "annots": [ "%bump" ] },
+                                  { "prim": "pair", "args": [ { "prim": "nat", "annots": [ "%reply_count" ] }, { "prim": "nat", "annots": [ "%last_reply" ] } ] }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "annots": [ "%threads" ]
+                      },
+                      {
+                        "prim": "pair",
+                        "args": [
+                          { "prim": "big_map", "args": [ { "prim": "pair", "args": [ { "prim": "nat" }, { "prim": "nat" } ] }, { "prim": "nat" } ], "annots": [ "%replies" ] },
+                          {
+                            "prim": "big_map",
+                            "args": [
+                              { "prim": "nat" },
+                              {
+                                "prim": "pair",
+                                "args": [
+                                  { "prim": "nat", "annots": [ "%thread_id" ] },
+                                  {
+                                    "prim": "pair",
+                                    "args": [
+                                      { "prim": "nat", "annots": [ "%quote" ] },
+                                      {
+                                        "prim": "pair",
+                                        "args": [
+                                          { "prim": "address", "annots": [ "%author" ] },
+                                          {
+                                            "prim": "pair",
+                                            "args": [
+                                              { "prim": "timestamp", "annots": [ "%created" ] },
+                                              {
+                                                "prim": "pair",
+                                                "args": [
+                                                  { "prim": "bytes", "annots": [ "%title" ] },
+                                                  {
+                                                    "prim": "pair",
+                                                    "args": [
+                                                      { "prim": "bytes", "annots": [ "%body" ] },
+                                                      { "prim": "pair", "args": [ { "prim": "bytes", "annots": [ "%image" ] }, { "prim": "bool", "annots": [ "%sage" ] } ] }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ],
+                            "annots": [ "%posts" ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "prim": "parameter",
+    "args": [
+      {
+        "prim": "or",
+        "args": [
+          {
+            "prim": "pair",
+            "args": [
+              { "prim": "string", "annots": [ "%board" ] },
+              {
+                "prim": "pair",
+                "args": [
+                  { "prim": "bytes", "annots": [ "%title" ] },
+                  { "prim": "pair", "args": [ { "prim": "bytes", "annots": [ "%body" ] }, { "prim": "bytes", "annots": [ "%image" ] } ] }
+                ]
+              }
+            ],
+            "annots": [ "%create_thread" ]
+          },
+          {
+            "prim": "pair",
+            "args": [
+              { "prim": "nat", "annots": [ "%thread_id" ] },
+              {
+                "prim": "pair",
+                "args": [
+                  { "prim": "nat", "annots": [ "%quote" ] },
+                  {
+                    "prim": "pair",
+                    "args": [
+                      { "prim": "bytes", "annots": [ "%body" ] },
+                      { "prim": "pair", "args": [ { "prim": "bytes", "annots": [ "%image" ] }, { "prim": "bool", "annots": [ "%sage" ] } ] }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "annots": [ "%reply" ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "prim": "code",
+    "args": [
+      [
+        {
+          "prim": "LAMBDA",
+          "args": [
+            { "prim": "pair", "args": [ { "prim": "bytes" }, { "prim": "bytes" } ] },
+            { "prim": "unit" },
+            [
+              { "prim": "PUSH", "args": [ { "prim": "mutez" }, { "int": "0" } ] },
+              { "prim": "AMOUNT" },
+              { "prim": "COMPARE" },
+              { "prim": "EQ" },
+              { "prim": "IF", "args": [ [], [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "NONZERO_AMOUNT" } ] }, { "prim": "FAILWITH" } ] ] },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "2048" } ] },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "CAR" },
+              { "prim": "SIZE" },
+              { "prim": "COMPARE" },
+              { "prim": "LE" },
+              { "prim": "IF", "args": [ [], [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "BODY_TOO_LONG" } ] }, { "prim": "FAILWITH" } ] ] },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "20000" } ] },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "CDR" },
+              { "prim": "SIZE" },
+              { "prim": "COMPARE" },
+              { "prim": "LE" },
+              { "prim": "IF", "args": [ [], [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "IMAGE_TOO_LARGE" } ] }, { "prim": "FAILWITH" } ] ] },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "0" } ] },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "CAR" },
+              { "prim": "SIZE" },
+              { "prim": "COMPARE" },
+              { "prim": "GT" },
+              {
+                "prim": "IF",
+                "args": [
+                  [ { "prim": "PUSH", "args": [ { "prim": "bool" }, { "prim": "True" } ] } ],
+                  [
+                    { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "0" } ] },
+                    { "prim": "DUP", "args": [ { "int": "2" } ] },
+                    { "prim": "CDR" },
+                    { "prim": "SIZE" },
+                    { "prim": "COMPARE" },
+                    { "prim": "GT" }
+                  ]
+                ]
+              },
+              { "prim": "IF", "args": [ [], [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "EMPTY_POST" } ] }, { "prim": "FAILWITH" } ] ] },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "0" } ] },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "CDR" },
+              { "prim": "SIZE" },
+              { "prim": "COMPARE" },
+              { "prim": "GT" },
+              {
+                "prim": "IF",
+                "args": [
+                  [
+                    { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "20" } ] },
+                    { "prim": "DUP", "args": [ { "int": "2" } ] },
+                    { "prim": "CDR" },
+                    { "prim": "SIZE" },
+                    { "prim": "COMPARE" },
+                    { "prim": "GE" },
+                    { "prim": "IF", "args": [ [], [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "INVALID_WEBP" } ] }, { "prim": "FAILWITH" } ] ] },
+                    { "prim": "PUSH", "args": [ { "prim": "option", "args": [ { "prim": "bytes" } ] }, { "prim": "Some", "args": [ { "bytes": "52494646" } ] } ] },
+                    { "prim": "DUP", "args": [ { "int": "2" } ] },
+                    { "prim": "CDR" },
+                    { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "4" } ] },
+                    { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "0" } ] },
+                    { "prim": "SLICE" },
+                    { "prim": "COMPARE" },
+                    { "prim": "EQ" },
+                    { "prim": "IF", "args": [ [], [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "INVALID_WEBP" } ] }, { "prim": "FAILWITH" } ] ] },
+                    { "prim": "CDR" },
+                    { "prim": "PUSH", "args": [ { "prim": "option", "args": [ { "prim": "bytes" } ] }, { "prim": "Some", "args": [ { "bytes": "57454250" } ] } ] },
+                    { "prim": "SWAP" },
+                    { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "4" } ] },
+                    { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "8" } ] },
+                    { "prim": "SLICE" },
+                    { "prim": "COMPARE" },
+                    { "prim": "EQ" },
+                    { "prim": "IF", "args": [ [], [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "INVALID_WEBP" } ] }, { "prim": "FAILWITH" } ] ] }
+                  ],
+                  [ { "prim": "DROP" } ]
+                ]
+              },
+              { "prim": "UNIT" }
+            ]
+          ]
+        },
+        { "prim": "SWAP" },
+        { "prim": "UNPAIR" },
+        {
+          "prim": "IF_LEFT",
+          "args": [
+            [
+              { "prim": "DUP", "args": [ { "int": "3" } ] },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "GET", "args": [ { "int": "6" } ] },
+              { "prim": "DUP", "args": [ { "int": "3" } ] },
+              { "prim": "GET", "args": [ { "int": "5" } ] },
+              { "prim": "PAIR" },
+              { "prim": "EXEC" },
+              { "prim": "DROP" },
+              {
+                "prim": "PUSH",
+                "args": [
+                  { "prim": "set", "args": [ { "prim": "string" } ] },
+                  [
+                    { "string": "a" },
+                    { "string": "art" },
+                    { "string": "b" },
+                    { "string": "dev" },
+                    { "string": "gen" },
+                    { "string": "photo" },
+                    { "string": "pixel" },
+                    { "string": "tez" }
+                  ]
+                ]
+              },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "CAR" },
+              { "prim": "MEM" },
+              { "prim": "IF", "args": [ [], [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "INVALID_BOARD" } ] }, { "prim": "FAILWITH" } ] ] },
+              { "prim": "DUP" },
+              { "prim": "GET", "args": [ { "int": "3" } ] },
+              { "prim": "SIZE" },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "0" } ] },
+              { "prim": "COMPARE" },
+              { "prim": "LT" },
+              {
+                "prim": "IF",
+                "args": [
+                  [
+                    { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "180" } ] },
+                    { "prim": "DUP", "args": [ { "int": "2" } ] },
+                    { "prim": "GET", "args": [ { "int": "3" } ] },
+                    { "prim": "SIZE" },
+                    { "prim": "COMPARE" },
+                    { "prim": "LE" }
+                  ],
+                  [ { "prim": "PUSH", "args": [ { "prim": "bool" }, { "prim": "False" } ] } ]
+                ]
+              },
+              { "prim": "IF", "args": [ [], [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "INVALID_TITLE" } ] }, { "prim": "FAILWITH" } ] ] },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "CAR" },
+              { "prim": "DIG", "args": [ { "int": "2" } ] },
+              { "prim": "DUP" },
+              { "prim": "CAR" },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "1" } ] },
+              { "prim": "ADD" },
+              { "prim": "UPDATE", "args": [ { "int": "1" } ] },
+              { "prim": "DUP" },
+              { "prim": "GET", "args": [ { "int": "10" } ] },
+              { "prim": "PUSH", "args": [ { "prim": "bool" }, { "prim": "False" } ] },
+              { "prim": "DUP", "args": [ { "int": "5" } ] },
+              { "prim": "GET", "args": [ { "int": "6" } ] },
+              { "prim": "DUP", "args": [ { "int": "6" } ] },
+              { "prim": "GET", "args": [ { "int": "5" } ] },
+              { "prim": "DUP", "args": [ { "int": "7" } ] },
+              { "prim": "GET", "args": [ { "int": "3" } ] },
+              { "prim": "NOW" },
+              { "prim": "SENDER" },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "0" } ] },
+              { "prim": "DUP", "args": [ { "int": "10" } ] },
+              { "prim": "PAIR", "args": [ { "int": "8" } ] },
+              { "prim": "SOME" },
+              { "prim": "DUP", "args": [ { "int": "4" } ] },
+              { "prim": "UPDATE" },
+              { "prim": "UPDATE", "args": [ { "int": "10" } ] },
+              { "prim": "DUP" },
+              { "prim": "GET", "args": [ { "int": "7" } ] },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "0" } ] },
+              { "prim": "DUP" },
+              { "prim": "NOW" },
+              { "prim": "DUP", "args": [ { "int": "7" } ] },
+              { "prim": "CAR" },
+              { "prim": "PAIR", "args": [ { "int": "4" } ] },
+              { "prim": "SOME" },
+              { "prim": "DUP", "args": [ { "int": "4" } ] },
+              { "prim": "UPDATE" },
+              { "prim": "UPDATE", "args": [ { "int": "7" } ] },
+              { "prim": "DUG", "args": [ { "int": "2" } ] },
+              { "prim": "PUSH", "args": [ { "prim": "list", "args": [ { "prim": "string" } ] }, [ { "string": "all" } ] ] },
+              { "prim": "DUP", "args": [ { "int": "3" } ] },
+              { "prim": "CAR" },
+              { "prim": "CONS" },
+              {
+                "prim": "ITER",
+                "args": [
+                  [
+                    { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "1" } ] },
+                    { "prim": "DUP", "args": [ { "int": "5" } ] },
+                    { "prim": "GET", "args": [ { "int": "3" } ] },
+                    { "prim": "DUP", "args": [ { "int": "3" } ] },
+                    { "prim": "GET" },
+                    { "prim": "IF_NONE", "args": [ [ { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "0" } ] } ], [] ] },
+                    { "prim": "ADD" },
+                    { "prim": "DIG", "args": [ { "int": "4" } ] },
+                    { "prim": "DUP" },
+                    { "prim": "GET", "args": [ { "int": "3" } ] },
+                    { "prim": "DUP", "args": [ { "int": "3" } ] },
+                    { "prim": "SOME" },
+                    { "prim": "DUP", "args": [ { "int": "5" } ] },
+                    { "prim": "UPDATE" },
+                    { "prim": "UPDATE", "args": [ { "int": "3" } ] },
+                    { "prim": "DUP" },
+                    { "prim": "GET", "args": [ { "int": "5" } ] },
+                    { "prim": "DUP", "args": [ { "int": "5" } ] },
+                    { "prim": "SOME" },
+                    { "prim": "DIG", "args": [ { "int": "3" } ] },
+                    { "prim": "DIG", "args": [ { "int": "4" } ] },
+                    { "prim": "PAIR" },
+                    { "prim": "UPDATE" },
+                    { "prim": "UPDATE", "args": [ { "int": "5" } ] },
+                    { "prim": "DUG", "args": [ { "int": "2" } ] }
+                  ]
+                ]
+              },
+              { "prim": "DROP", "args": [ { "int": "2" } ] },
+              { "prim": "SWAP" },
+              { "prim": "DROP" }
+            ],
+            [
+              { "prim": "DUP", "args": [ { "int": "3" } ] },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "GET", "args": [ { "int": "7" } ] },
+              { "prim": "DUP", "args": [ { "int": "3" } ] },
+              { "prim": "GET", "args": [ { "int": "5" } ] },
+              { "prim": "PAIR" },
+              { "prim": "EXEC" },
+              { "prim": "DROP" },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "GET", "args": [ { "int": "7" } ] },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "CAR" },
+              { "prim": "GET" },
+              { "prim": "IF_NONE", "args": [ [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "UNKNOWN_THREAD" } ] }, { "prim": "FAILWITH" } ], [] ] },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "0" } ] },
+              { "prim": "DUP", "args": [ { "int": "3" } ] },
+              { "prim": "GET", "args": [ { "int": "3" } ] },
+              { "prim": "COMPARE" },
+              { "prim": "NEQ" },
+              {
+                "prim": "IF",
+                "args": [
+                  [
+                    { "prim": "DUP", "args": [ { "int": "3" } ] },
+                    { "prim": "GET", "args": [ { "int": "10" } ] },
+                    { "prim": "DUP", "args": [ { "int": "3" } ] },
+                    { "prim": "GET", "args": [ { "int": "3" } ] },
+                    { "prim": "GET" },
+                    { "prim": "IF_NONE", "args": [ [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "UNKNOWN_QUOTE" } ] }, { "prim": "FAILWITH" } ], [] ] },
+                    { "prim": "DUP", "args": [ { "int": "3" } ] },
+                    { "prim": "CAR" },
+                    { "prim": "SWAP" },
+                    { "prim": "CAR" },
+                    { "prim": "COMPARE" },
+                    { "prim": "EQ" },
+                    { "prim": "IF", "args": [ [], [ { "prim": "PUSH", "args": [ { "prim": "string" }, { "string": "WRONG_THREAD" } ] }, { "prim": "FAILWITH" } ] ] }
+                  ],
+                  []
+                ]
+              },
+              { "prim": "DUP", "args": [ { "int": "3" } ] },
+              { "prim": "CAR" },
+              { "prim": "DIG", "args": [ { "int": "3" } ] },
+              { "prim": "DUP" },
+              { "prim": "CAR" },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "1" } ] },
+              { "prim": "ADD" },
+              { "prim": "UPDATE", "args": [ { "int": "1" } ] },
+              { "prim": "DUP" },
+              { "prim": "GET", "args": [ { "int": "10" } ] },
+              { "prim": "DUP", "args": [ { "int": "5" } ] },
+              { "prim": "GET", "args": [ { "int": "8" } ] },
+              { "prim": "DUP", "args": [ { "int": "6" } ] },
+              { "prim": "GET", "args": [ { "int": "7" } ] },
+              { "prim": "DUP", "args": [ { "int": "7" } ] },
+              { "prim": "GET", "args": [ { "int": "5" } ] },
+              { "prim": "PUSH", "args": [ { "prim": "bytes" }, { "bytes": "" } ] },
+              { "prim": "NOW" },
+              { "prim": "SENDER" },
+              { "prim": "DUP", "args": [ { "int": "11" } ] },
+              { "prim": "GET", "args": [ { "int": "3" } ] },
+              { "prim": "DUP", "args": [ { "int": "12" } ] },
+              { "prim": "CAR" },
+              { "prim": "PAIR", "args": [ { "int": "8" } ] },
+              { "prim": "DIG", "args": [ { "int": "6" } ] },
+              { "prim": "DROP" },
+              { "prim": "SOME" },
+              { "prim": "DUP", "args": [ { "int": "4" } ] },
+              { "prim": "UPDATE" },
+              { "prim": "UPDATE", "args": [ { "int": "10" } ] },
+              { "prim": "DUG", "args": [ { "int": "3" } ] },
+              { "prim": "SWAP" },
+              { "prim": "DUP" },
+              { "prim": "GET", "args": [ { "int": "5" } ] },
+              { "prim": "PUSH", "args": [ { "prim": "nat" }, { "int": "1" } ] },
+              { "prim": "ADD" },
+              { "prim": "UPDATE", "args": [ { "int": "5" } ] },
+              { "prim": "DUP", "args": [ { "int": "2" } ] },
+              { "prim": "UPDATE", "args": [ { "int": "6" } ] },
+              { "prim": "SWAP" },
+              { "prim": "DUP", "args": [ { "int": "3" } ] },
+              { "prim": "GET", "args": [ { "int": "8" } ] },
+              { "prim": "IF", "args": [ [], [ { "prim": "SWAP" }, { "prim": "NOW" }, { "prim": "UPDATE", "args": [ { "int": "3" } ] }, { "prim": "SWAP" } ] ] },
+              { "prim": "DIG", "args": [ { "int": "3" } ] },
+              { "prim": "DUP" },
+              { "prim": "GET", "args": [ { "int": "7" } ] },
+              { "prim": "DUP", "args": [ { "int": "4" } ] },
+              { "prim": "SOME" },
+              { "prim": "DUP", "args": [ { "int": "6" } ] },
+              { "prim": "CAR" },
+              { "prim": "UPDATE" },
+              { "prim": "UPDATE", "args": [ { "int": "7" } ] },
+              { "prim": "DUP" },
+              { "prim": "GET", "args": [ { "int": "9" } ] },
+              { "prim": "DIG", "args": [ { "int": "2" } ] },
+              { "prim": "SOME" },
+              { "prim": "DIG", "args": [ { "int": "3" } ] },
+              { "prim": "GET", "args": [ { "int": "5" } ] },
+              { "prim": "DIG", "args": [ { "int": "4" } ] },
+              { "prim": "CAR" },
+              { "prim": "PAIR" },
+              { "prim": "UPDATE" },
+              { "prim": "UPDATE", "args": [ { "int": "9" } ] }
+            ]
+          ]
+        },
+        { "prim": "NIL", "args": [ { "prim": "operation" } ] },
+        { "prim": "PAIR" }
+      ]
+    ]
+  }
+]
