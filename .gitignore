@@ -1,0 +1,23 @@
+# Local tools and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.DS_Store
+.vscode/
+.idea/
+.openai/
+.vercel/
+# SmartPy tests and compiler output
+.venv/
+__pycache__/
+*.pyc
+/dist/contract/Zerochan/
+/dist/contract/Zerochan*/
+# JS build dependencies and temporary outputs
+node_modules/
+scripts/*/stats.json
+scripts/*/*.min.js
+scripts/*/*-LICENSE.txt
